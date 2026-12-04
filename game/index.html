@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Starlight Survey — chart the Kestrel Reach: a survey ship, five beacon planets, fuel to manage, and a discovery log. An original space exploration game.">
+<title>Starlight Survey — Chart the Kestrel Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="color:#fff;text-align:center;padding:2em">Starlight Survey needs JavaScript to fly.</p></noscript>
+<div id="stage">
+  <canvas id="space" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="panel" id="panel-ship">
+      <div class="panel-title">SS WAYFARER — SURVEY SHIP</div>
+      <div class="meter-row"><span class="meter-label">FUEL</span>
+        <div class="meter"><div id="fuel-bar"></div></div>
+        <span id="fuel-num" class="meter-num">100</span></div>
+      <div class="cargo-row"><span>CARGO</span>
+        <span id="cargo-ice">🧊 ICE 0</span>
+        <span id="cargo-he3">He-3 0</span>
+        <span id="cargo-aeth">AETH 0</span></div>
+      <div class="cargo-row"><span>CREDITS</span><span id="credits">0 cr</span>
+        <span id="beacons">BEACONS 0 / 5</span></div>
+    </div>
+
+    <div class="panel" id="panel-target">
+      <div class="panel-title">NAV TARGET</div>
+      <div id="target-name">— none —</div>
+      <div id="target-info">Click a planet or site to set a course.</div>
+      <div id="scan-row" class="hidden"><span>SCANNING</span>
+        <div class="meter"><div id="scan-bar"></div></div></div>
+    </div>
+
+    <div class="panel" id="panel-clock">
+      <div class="panel-title">MISSION CLOCK</div>
+      <div id="clock">T+00:00</div>
+      <div id="hint">WASD / arrows — thrust &amp; turn · click — set course · E — scan · M — sound</div>
+    </div>
+  </div>
+
+  <div id="log" class="panel hidden">
+    <div class="panel-title">DISCOVERY LOG</div>
+    <ol id="log-list"></ol>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+
+  <div id="title" class="overlay">
+    <div class="overlay-card">
+      <div class="kicker">MAKE.FUN · BEST SPACE EXPLORATION GAME</div>
+      <h1>STARLIGHT<br>SURVEY</h1>
+      <p class="tagline">Chart the Kestrel Reach. Five beacons sleep among the
+        planets — find them all before your fuel runs dry.</p>
+      <div class="brief">
+        <span>🛰 5 beacons to chart</span>
+        <span>⛽ Fuel is life — dock at Kestrel Gate to refuel</span>
+        <span>💎 Ice · Helium-3 · Aetherium to haul home</span>
+      </div>
+      <button id="start-btn" type="button">▶ &nbsp;BEGIN SURVEY</button>
+      <p class="controls">WASD / arrow keys to fly · mouse click to set a course ·
+        E to scan when close · M to mute</p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="kicker" id="end-kicker">SURVEY COMPLETE</div>
+      <h1 id="end-title">THE REACH IS CHARTED</h1>
+      <p class="tagline" id="end-text"></p>
+      <div class="brief" id="end-stats"></div>
+      <button id="again-btn" type="button">↻ &nbsp;FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

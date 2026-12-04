@@ -1,0 +1,185 @@
+/* Starlight Survey — interface styling. Deep-space palette: ink blue, starlight
+   amber, survey teal. All panels are translucent so the starfield stays visible. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; background: #04060f; }
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #dfe8ff;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  background: #04060f;
+}
+
+#space { display: block; width: 1280px; height: 720px; }
+
+.hidden { display: none !important; }
+
+.panel {
+  position: absolute;
+  background: rgba(6, 12, 30, 0.78);
+  border: 1px solid rgba(126, 180, 255, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  /* HUD is display-only: clicks pass through it to the star map below, so a
+     planet under a panel can still be clicked to set a course. */
+  pointer-events: none;
+}
+
+.panel-title {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #8fb8ff;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+#panel-ship { top: 14px; left: 14px; width: 300px; }
+#panel-target { top: 14px; left: 326px; width: 330px; }
+#panel-clock { top: 14px; right: 14px; width: 300px; text-align: right; }
+
+.meter-row, .cargo-row, #scan-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.meter-label { font-weight: 700; color: #ffd27a; letter-spacing: 0.08em; }
+.meter-num { font-weight: 700; min-width: 28px; text-align: right; }
+
+.meter {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#fuel-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ffb347, #ffd27a);
+  border-radius: 5px;
+  transition: width 0.2s linear;
+}
+
+#fuel-bar.low { background: linear-gradient(90deg, #ff5a4e, #ff8a7a); }
+
+.cargo-row { justify-content: space-between; }
+.cargo-row span:first-child { color: #8fb8ff; font-weight: 700; letter-spacing: 0.08em; font-size: 11px; }
+#credits { color: #ffd27a; font-weight: 700; }
+#beacons { color: #7fe3c0; font-weight: 700; }
+
+#target-name { font-size: 17px; font-weight: 700; color: #ffffff; }
+#target-info { font-size: 12px; color: #aebfe8; line-height: 1.5; margin-top: 2px; }
+#scan-row { margin-top: 6px; font-size: 11px; letter-spacing: 0.12em; color: #7fe3c0; font-weight: 700; }
+#scan-bar { height: 100%; width: 0%; background: #7fe3c0; border-radius: 5px; }
+
+#clock { font-size: 22px; font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums; }
+#hint { font-size: 11px; color: #aebfe8; line-height: 1.5; margin-top: 4px; }
+
+#log {
+  left: 14px;
+  bottom: 14px;
+  width: 420px;
+  max-height: 200px;
+  overflow: hidden;
+}
+
+#log-list { list-style: none; font-size: 12.5px; line-height: 1.55; }
+#log-list li { padding: 2px 0; border-top: 1px solid rgba(126, 180, 255, 0.12); }
+#log-list li:first-child { border-top: none; }
+#log-list .t { color: #7fe3c0; font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
+#log-list li.found { color: #ffe9b0; }
+
+#banner {
+  position: absolute;
+  top: 118px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: rgba(6, 12, 30, 0.85);
+  border: 1px solid #ffd27a;
+  color: #ffd27a;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(4, 6, 15, 0.25) 0%, rgba(4, 6, 15, 0.82) 100%);
+}
+
+.overlay-card {
+  text-align: center;
+  max-width: 640px;
+  padding: 34px 40px;
+  background: rgba(6, 12, 30, 0.72);
+  border: 1px solid rgba(126, 180, 255, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: #8fb8ff;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.overlay-card h1 {
+  font-size: 54px;
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 0 32px rgba(126, 180, 255, 0.65);
+}
+
+.tagline { font-size: 16px; line-height: 1.55; color: #c9d6f5; margin: 14px 0 18px; }
+
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: #aebfe8;
+  margin-bottom: 22px;
+}
+
+.overlay-card button {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #081020;
+  background: linear-gradient(180deg, #ffd27a, #ffb347);
+  border: none;
+  border-radius: 999px;
+  padding: 13px 34px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(255, 179, 71, 0.35);
+}
+
+.overlay-card button:hover { filter: brightness(1.08); }
+
+.controls { font-size: 12px; color: #8fa3d4; margin-top: 16px; line-height: 1.6; }
